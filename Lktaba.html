@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>LKTABA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@300;400;600;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mc: #a0b4d4;
+  --mg: rgba(160,180,212,0.15);
+  --white: #eef2f7;
+  --grey: #4a5568;
+  --grey2: #718096;
+  --surf: rgba(255,255,255,0.04);
+  --surf2: rgba(255,255,255,0.08);
+  --brd: rgba(255,255,255,0.08);
+}
+body.mr { --mc:#e07a9a; --mg:rgba(224,122,154,0.15); }
+body.mt { --mc:#6b9fd4; --mg:rgba(107,159,212,0.15); }
+body.mra { --mc:#e86060; --mg:rgba(232,96,96,0.15); }
+body.mn { --mc:#c4956a; --mg:rgba(196,149,106,0.15); }
+body.mf { --mc:#6dbf9a; --mg:rgba(109,191,154,0.15); }
+body.ms { --mc:#b09fd4; --mg:rgba(176,159,212,0.15); }
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;color:var(--white);font-family:'Cairo',sans-serif;overflow-x:hidden;background:#080c14;transition:all 0.8s}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg::before{content:'';position:absolute;inset:-50%;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(60,80,140,0.5) 0%,transparent 60%),radial-gradient(ellipse 70% 80% at 80% 80%,rgba(80,40,120,0.4) 0%,transparent 60%),radial-gradient(ellipse 90% 50% at 50% 50%,rgba(20,40,80,0.6) 0%,transparent 70%);animation:bgD 18s ease-in-out infinite alternate}
+.bg::after{content:'';position:absolute;inset:-50%;background:radial-gradient(ellipse 60% 70% at 70% 30%,rgba(100,60,160,0.3) 0%,transparent 60%),radial-gradient(ellipse 80% 60% at 30% 70%,rgba(40,80,160,0.3) 0%,transparent 60%);animation:bgD2 24s ease-in-out infinite alternate}
+@keyframes bgD{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(3%,4%) rotate(1deg) scale(1.02)}100%{transform:translate(-2%,-3%) rotate(-0.5deg) scale(0.99)}}
+@keyframes bgD2{0%{transform:translate(0,0)}50%{transform:translate(-4%,3%) rotate(-2deg)}100%{transform:translate(3%,-2%) rotate(1deg)}}
+
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;transition:background 1.5s}
+.o1{width:400px;height:400px;background:var(--mg);top:-100px;left:-100px;animation:of1 20s ease-in-out infinite}
+.o2{width:300px;height:300px;background:rgba(80,40,120,0.2);bottom:-80px;right:-80px;animation:of2 25s ease-in-out infinite}
+.o3{width:200px;height:200px;background:var(--mg);top:50%;left:60%;animation:of3 15s ease-in-out infinite;opacity:0.5}
+@keyframes of1{0%,100%{transform:translate(0,0)}33%{transform:translate(60px,40px)}66%{transform:translate(-30px,60px)}}
+@keyframes of2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-40px)}}
+@keyframes of3{0%,100%{transform:translate(0,0)}33%{transform:translate(-40px,30px)}66%{transform:translate(30px,-20px)}}
+
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px 80px}
+
+.logo-sec{padding-top:44px;margin-bottom:4px}
+.logo-row{display:flex;align-items:center;gap:12px}
+.glitch{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,14vw,110px);color:var(--white);letter-spacing:8px;line-height:1;position:relative;display:inline-block;text-shadow:0 0 80px var(--mg);transition:text-shadow 0.8s}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;font-family:'Bebas Neue',sans-serif;font-size:inherit;letter-spacing:inherit}
+.glitch::before{color:var(--mc);animation:g1 6s infinite;clip-path:polygon(0 0,100% 0,100% 30%,0 30%);opacity:0.7}
+.glitch::after{color:rgba(255,255,255,0.3);animation:g2 6s infinite;clip-path:polygon(0 70%,100% 70%,100% 100%,0 100%);opacity:0.4}
+@keyframes g1{0%,88%,100%{transform:translate(0);opacity:0}89%{transform:translate(-4px,1px);opacity:0.7}91%{transform:translate(4px,-1px);opacity:0.7}93%{transform:translate(-2px,0);opacity:0.4}95%{transform:translate(0);opacity:0}}
+@keyframes g2{0%,88%,100%{transform:translate(0);opacity:0}90%{transform:translate(4px,2px);opacity:0.5}92%{transform:translate(-3px,-1px);opacity:0.5}94%{transform:translate(2px,0);opacity:0.3}96%{transform:translate(0);opacity:0}}
+
+.sw{display:inline-flex;align-items:center;gap:3px;height:30px}
+.sw span{display:block;width:3px;background:var(--mc);border-radius:2px;opacity:0.4;animation:wv 2s ease-in-out infinite;transition:background 0.8s}
+.sw span:nth-child(1){height:5px;animation-delay:0s}.sw span:nth-child(2){height:16px;animation-delay:.15s}.sw span:nth-child(3){height:26px;animation-delay:.3s}.sw span:nth-child(4){height:11px;animation-delay:.2s}.sw span:nth-child(5){height:20px;animation-delay:.1s}.sw span:nth-child(6){height:7px;animation-delay:.25s}
+@keyframes wv{0%,100%{transform:scaleY(1);opacity:0.3}50%{transform:scaleY(0.3);opacity:0.15}}
+
+.tagline{font-family:'Space Mono',monospace;font-size:10px;color:var(--grey2);letter-spacing:4px;text-transform:uppercase;margin-top:6px;opacity:0.5}
+.div{height:1px;background:linear-gradient(90deg,var(--mc) 0%,transparent 60%);margin:20px 0;opacity:0.2;transition:background 0.8s}
+.lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--mc);margin-bottom:8px;transition:color 0.8s;opacity:0.8}
+
+.moods{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px}
+.mb{background:var(--surf);border:1px solid var(--brd);border-radius:8px;padding:10px 4px;cursor:pointer;text-align:center;transition:all 0.3s;user-select:none;backdrop-filter:blur(10px)}
+.mb:hover{border-color:var(--mc);transform:translateY(-3px);background:var(--surf2)}
+.mb.on{border-color:var(--mc);background:var(--mg);box-shadow:0 0 20px var(--mg)}
+.me{font-size:17px;display:block;margin-bottom:3px}
+.mn2{font-family:'Space Mono',monospace;font-size:7px;color:var(--grey2);letter-spacing:0.5px}
+.mb.on .mn2{color:var(--mc)}
+
+.glass{background:var(--surf);border:1px solid var(--brd);border-radius:12px;backdrop-filter:blur(20px);padding:18px;margin-bottom:10px;transition:border-color 0.8s}
+
+.prow{display:flex;gap:6px;margin-bottom:14px}
+.pb{flex:1;background:var(--surf);border:1px solid var(--brd);border-radius:6px;padding:8px 4px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--grey2);cursor:pointer;transition:all 0.2s;text-align:center;text-transform:uppercase}
+.pb:hover,.pb.on{border-color:var(--mc);color:var(--mc);background:var(--mg)}
+
+textarea{background:var(--surf);border:1px solid var(--brd);border-radius:8px;color:var(--white);font-family:'Cairo',sans-serif;font-size:15px;padding:13px 15px;outline:none;transition:border-color 0.3s,box-shadow 0.3s;width:100%;resize:none;height:72px;line-height:1.6;backdrop-filter:blur(10px)}
+textarea::placeholder{color:var(--grey2);font-size:13px}
+textarea:focus{border-color:var(--mc);box-shadow:0 0 20px var(--mg)}
+.hint{font-family:'Space Mono',monospace;font-size:8px;color:var(--grey2);letter-spacing:1px;margin-top:5px;opacity:0.55}
+
+.arc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.albl{font-family:'Space Mono',monospace;font-size:8px;color:var(--grey2);letter-spacing:2px;white-space:nowrap}
+.aarr{color:var(--mc);font-size:12px;transition:color 0.8s}
+.asel{background:var(--surf);border:1px solid var(--brd);border-radius:6px;color:var(--white);font-family:'Cairo',sans-serif;font-size:12px;padding:6px 9px;outline:none;cursor:pointer;transition:border-color 0.3s;backdrop-filter:blur(10px)}
+.asel:focus{border-color:var(--mc)}
+.asel option{background:#0f1520}
+
+.rrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.rb{background:var(--surf);border:1px solid var(--brd);border-radius:5px;padding:5px 9px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1px;color:var(--grey2);cursor:pointer;transition:all 0.2s}
+.rb:hover,.rb.on{border-color:var(--mc);color:var(--mc);background:var(--mg)}
+
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pill{background:var(--surf);border:1px solid var(--brd);border-radius:20px;padding:6px 13px;font-size:12px;cursor:pointer;transition:all 0.2s;font-family:'Cairo',sans-serif;color:var(--grey2);backdrop-filter:blur(10px)}
+.pill:hover{border-color:var(--mc);color:var(--mc)}
+.pill.on{background:var(--mc);color:#000;border-color:var(--mc);font-weight:700}
+
+.brow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.qw{display:flex;flex-direction:column;gap:8px}
+.qr{display:flex;align-items:center;gap:8px}
+.qb{width:32px;height:32px;background:var(--surf);border:1px solid var(--brd);color:var(--white);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;border-radius:6px;backdrop-filter:blur(10px)}
+.qb:hover{border-color:var(--mc);color:var(--mc)}
+.qd{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--mc);width:28px;text-align:center;transition:color 0.8s}
+
+.bpm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bt{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--mc);transition:color 0.8s}
+.bnw{display:flex;align-items:baseline;gap:5px}
+.bi{width:62px;font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--mc);background:transparent;border:none;border-bottom:1px solid var(--mc);text-align:center;padding:0;outline:none;transition:color 0.8s,border-color 0.8s;-moz-appearance:textfield}
+.bi::-webkit-outer-spin-button,.bi::-webkit-inner-spin-button{-webkit-appearance:none}
+.bi.beat{color:var(--white)}
+.bu{font-family:'Space Mono',monospace;font-size:8px;color:var(--grey2);letter-spacing:2px}
+.bc{display:flex;align-items:center;gap:10px}
+.bs{flex:1;-webkit-appearance:none;height:2px;background:var(--brd);outline:none;border:none;padding:0;cursor:pointer}
+.bs::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--mc);cursor:pointer;border-radius:50%;transition:background 0.8s}
+.bps{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.bp{background:transparent;border:1px solid var(--brd);color:var(--grey2);padding:3px 7px;font-size:8px;font-family:'Space Mono',monospace;cursor:pointer;transition:all 0.2s;letter-spacing:1px;border-radius:4px}
+.bp:hover,.bp.on{border-color:var(--mc);color:var(--mc);background:var(--mg)}
+.mb2{background:transparent;border:1px solid var(--mc);color:var(--mc);padding:7px 13px;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;cursor:pointer;transition:all 0.2s;white-space:nowrap;border-radius:6px}
+.mb2:hover{background:var(--mg)}
+.mb2.on{background:var(--mc);color:#000}
+.bviz{display:flex;gap:3px;margin-top:10px;align-items:flex-end;height:18px}
+.bar{flex:1;background:var(--brd);border-radius:2px;height:3px;transition:background 0.04s}
+.bar.on{background:var(--mc);height:18px}
+.bar.mid{background:rgba(255,255,255,0.06);height:9px}
+.itag{display:inline-block;background:var(--mg);border:1px solid var(--mc);border-radius:20px;padding:3px 9px;font-family:'Space Mono',monospace;font-size:7px;color:var(--mc);letter-spacing:1px;margin-top:10px;opacity:0.6;transition:all 0.8s}
+
+.btn-g{width:100%;padding:16px;background:linear-gradient(135deg,var(--mc),rgba(160,180,212,0.7));border:none;color:#000;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:5px;cursor:pointer;transition:all 0.3s;margin-top:10px;border-radius:8px;position:relative;overflow:hidden}
+.btn-g::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transform:translateX(-100%);transition:transform 0.6s}
+.btn-g:hover::before{transform:translateX(100%)}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--mg);filter:brightness(1.1)}
+.btn-g:disabled{opacity:0.4;cursor:not-allowed;transform:none;filter:none}
+
+.out-sec{margin-top:26px;animation:fup 0.5s ease}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.oh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ol{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--mc);transition:color 0.8s}
+.oln{height:1px;flex:1;background:linear-gradient(90deg,var(--mc),transparent);opacity:0.2}
+.obdg{font-family:'Space Mono',monospace;font-size:7px;color:var(--mc);border:1px solid var(--mc);padding:2px 6px;letter-spacing:1px;opacity:0.5;border-radius:4px;transition:color 0.8s,border-color 0.8s}
+
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surf);border:1px solid var(--brd);border-left:3px solid var(--mc);border-radius:8px;padding:15px 17px;animation:si 0.35s ease forwards;opacity:0;transition:background 0.2s,transform 0.2s,border-color 0.8s;backdrop-filter:blur(15px)}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.16s}.card:nth-child(5){animation-delay:.20s}
+@keyframes si{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.card:hover{background:var(--surf2);transform:translateX(3px)}
+.cm{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:10px;color:var(--grey);letter-spacing:2px}
+.cs{font-family:'Space Mono',monospace;font-size:7px;color:var(--mc);border:1px solid var(--mg);padding:1px 5px;letter-spacing:1px;border-radius:3px;transition:color 0.8s}
+.ct2{font-family:'Space Mono',monospace;font-size:7px;color:var(--grey2);letter-spacing:1px;margin-left:auto}
+.ctx{font-size:15px;line-height:1.9;color:var(--white);white-space:pre-wrap;font-weight:400}
+.ca{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.ab{background:transparent;border:1px solid var(--brd);color:var(--grey2);padding:4px 9px;font-size:8px;font-family:'Space Mono',monospace;cursor:pointer;transition:all 0.2s;letter-spacing:1px;border-radius:4px}
+.ab:hover{border-color:var(--mc);color:var(--mc)}
+.ab.sv{border-color:#6dbf9a;color:#6dbf9a}
+.ab.cp{border-color:var(--mc);color:var(--mc)}
+
+.sv-sec{margin-top:22px;border-top:1px solid var(--brd);padding-top:18px;display:none}
+.sv-sec.on{display:block}
+.svh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.svl{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--mc);transition:color 0.8s}
+.sva{display:flex;gap:6px}
+.cbb{background:transparent;border:1px solid var(--mc);color:var(--mc);padding:3px 8px;font-size:7px;font-family:'Space Mono',monospace;cursor:pointer;letter-spacing:1px;transition:all 0.2s;border-radius:4px}
+.cbb:hover{background:var(--mg)}
+.xb{background:transparent;border:1px solid var(--brd);color:var(--grey2);padding:3px 8px;font-size:7px;font-family:'Space Mono',monospace;cursor:pointer;letter-spacing:1px;transition:all 0.2s;border-radius:4px}
+.xb:hover{border-color:#e86060;color:#e86060}
+.svc{display:flex;flex-direction:column;gap:7px}
+.scard{background:var(--surf);border:1px solid var(--brd);border-left:2px solid var(--grey2);border-radius:6px;padding:10px 13px;position:relative;font-size:13px;color:var(--grey2);line-height:1.7;backdrop-filter:blur(10px)}
+.scard .db{position:absolute;top:8px;right:8px;background:transparent;border:none;color:var(--grey);cursor:pointer;font-size:12px;transition:color 0.2s}
+.scard .db:hover{color:#e86060}
+.combo{margin-top:12px;background:var(--surf2);border:1px solid var(--mc);border-radius:8px;padding:15px;font-size:14px;line-height:2;color:var(--white);white-space:pre-wrap;backdrop-filter:blur(15px);display:none}
+.combo.on{display:block;animation:fup 0.4s ease}
+
+.ld{display:flex;align-items:center;gap:12px;padding:24px 0;color:var(--grey2);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px}
+.dots{display:flex;gap:5px}
+.dots span{width:5px;height:5px;background:var(--mc);border-radius:50%;animation:bn 1.2s infinite;transition:background 0.8s}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bn{0%,80%,100%{transform:scale(0.5);opacity:0.3}40%{transform:scale(1);opacity:1}}
+.err{color:#e86060;font-family:'Space Mono',monospace;font-size:10px;padding:12px;border:1px solid rgba(232,96,96,0.2);background:rgba(232,96,96,0.04);border-radius:6px}
+.footer{padding:24px 24px 32px;font-family:'Space Mono',monospace;font-size:8px;color:var(--grey2);letter-spacing:2px;opacity:0.35;position:relative;z-index:1;text-align:center}
+
+@media(max-width:580px){
+  .wrap{padding:0 14px 60px}
+  .logo-sec{padding-top:26px}
+  .moods{grid-template-columns:repeat(4,1fr);gap:4px}
+  .mb{padding:8px 3px}
+  .me{font-size:14px}
+  .brow{grid-template-columns:1fr}
+  .glitch{font-size:clamp(50px,15vw,75px);letter-spacing:5px}
+  .arc{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<div class="wrap">
+  <div class="logo-sec">
+    <div class="logo-row">
+      <span class="glitch" data-text="LKTABA">LKTABA</span>
+      <div class="sw"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="tagline">لكتابة يا خو — punch generator</div>
+  </div>
+  <div class="div"></div>
+
+  <div class="lbl">Mood / الحالة</div>
+  <div class="moods" id="moods">
+    <div class="mb on" data-mood="street" data-cls=""><span class="me">🌃</span><span class="mn2">Street</span></div>
+    <div class="mb" data-mood="romantique" data-cls="mr"><span class="me">🌹</span><span class="mn2">Love</span></div>
+    <div class="mb" data-mood="triste" data-cls="mt"><span class="me">🌧</span><span class="mn2">Sad</span></div>
+    <div class="mb" data-mood="rage" data-cls="mra"><span class="me">🔥</span><span class="mn2">Rage</span></div>
+    <div class="mb" data-mood="nostalgique" data-cls="mn"><span class="me">🍂</span><span class="mn2">Nostalgie</span></div>
+    <div class="mb" data-mood="fierte" data-cls="mf"><span class="me">👑</span><span class="mn2">Fierté</span></div>
+    <div class="mb" data-mood="spirituel" data-cls="ms"><span class="me">🌙</span><span class="mn2">Roh</span></div>
+  </div>
+
+  <div class="glass">
+    <div class="lbl">Perspective</div>
+    <div class="prow" id="persp">
+      <button class="pb on" data-val="masculin">♂ Masc</button>
+      <button class="pb" data-val="féminin">♀ Fem</button>
+      <button class="pb" data-val="neutre">◈ Neutre</button>
+    </div>
+
+    <div class="lbl">Topic / الموضوع</div>
+    <textarea id="theme" placeholder="Ex: trahison, lbled, grind, fake people, manque, nuit..."></textarea>
+    <div class="hint">💡 Thème précis = punchline forte — "quitter un job à 3h du matin" > "liberté"</div>
+
+    <div class="lbl" style="margin-top:14px">Arc émotionnel</div>
+    <div class="arc">
+      <span class="albl">De</span>
+      <select class="asel" id="arc-from">
+        <option value="">— aucun</option>
+        <option>colère</option><option>tristesse</option><option>doute</option>
+        <option>peur</option><option>amour</option><option>nostalgie</option>
+      </select>
+      <span class="aarr">→</span>
+      <span class="albl">Vers</span>
+      <select class="asel" id="arc-to">
+        <option value="">— aucun</option>
+        <option>détermination</option><option>triomphe</option><option>acceptation</option>
+        <option>paix</option><option>fierté</option><option>rage froide</option>
+      </select>
+    </div>
+
+    <div class="lbl">Schéma de rimes</div>
+    <div class="rrow" id="rime">
+      <button class="rb on" data-val="libre">Libre</button>
+      <button class="rb" data-val="AABB rimes suivies">AABB</button>
+      <button class="rb" data-val="ABAB rimes alternées">ABAB</button>
+      <button class="rb" data-val="rimes internes dans chaque ligne">Interne</button>
+      <button class="rb" data-val="multisyllabique rimes riches">Multi</button>
+    </div>
+
+    <div class="lbl">Style</div>
+    <div class="pills" id="spills">
+      <div class="pill on" data-val="lyrical conscient flow posé">Conscient</div>
+      <div class="pill" data-val="trap sombre flow syncopé">Trap</div>
+      <div class="pill" data-val="drill flow agressif">Drill</div>
+      <div class="pill" data-val="poétique images riches">Poétique</div>
+      <div class="pill" data-val="freestyle spontané">Freestyle</div>
+      <div class="pill" data-val="melodic flow chanté">Melodic</div>
+    </div>
+
+    <div class="brow">
+      <div>
+        <div class="bpm-top">
+          <div class="bt">⏱ BPM</div>
+          <div class="bnw">
+            <input type="number" class="bi" id="bpm-i" min="40" max="220" value="90" oninput="onBI(this.value)">
+            <span class="bu">BPM</span>
+          </div>
+        </div>
+        <div class="bc">
+          <input type="range" class="bs" id="bpm-s" min="40" max="220" value="90" oninput="syncB(this.value)">
+          <button class="mb2" id="metro" onclick="toggleM()">▶ START</button>
+        </div>
+        <div class="bps">
+          <button class="bp" onclick="setB(75)">75 Boom Bap</button>
+          <button class="bp on" onclick="setB(90)">90 Old School</button>
+          <button class="bp" onclick="setB(120)">120 Trap</button>
+          <button class="bp" onclick="setB(140)">140 Drill</button>
+          <button class="bp" onclick="setB(160)">160 Afro</button>
+        </div>
+        <div class="bviz" id="bviz"></div>
+        <div class="itag" id="itag">🎵 Instru : Trap marocain + darbouka</div>
+      </div>
+      <div class="qw">
+        <div class="lbl">كمية</div>
+        <div class="qr">
+          <button class="qb" onclick="chQ(-1)">−</button>
+          <div class="qd" id="qd">3</div>
+          <button class="qb" onclick="chQ(1)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-g" id="btn-g" onclick="gen()">⚡ GENERATE THE SPARK</button>
+  <div id="out"></div>
+
+  <div class="sv-sec" id="sv-sec">
+    <div class="svh">
+      <div class="svl">🔖 MY PUNCHES</div>
+      <div class="sva">
+        <button class="cbb" onclick="combine()">✦ COMBINE</button>
+        <button class="xb" onclick="clrSv()">CLEAR</button>
+      </div>
+    </div>
+    <div class="svc" id="svc"></div>
+    <div class="combo" id="combo"></div>
+  </div>
+</div>
+
+<div class="footer">LKTABA — لكتابة يا خو — l'étincelle est à toi</div>
+
+<script>
+let qty=3,sStyle='lyrical conscient flow posé',sPersp='masculin',sRime='libre';
+let cMood='street',cMoodL='Street',cBPM=90;
+let mPlay=false,mInt=null,bStep=0,aCtx=null;
+const STEPS=16;
+let sv=JSON.parse(localStorage.getItem('lk5')||'[]');
+
+const MD={
+  street:{l:'Street',ex:["had lbled kat9ssem, ana zdt mn li ma3andoch, still standing no cap","fake friends everywhere, walakin ana 3araft — silence hits different","makhassni walo, li bghitto wsltlo, ta wahad mab7alo, that's on me"],ctx:"vie de rue, débrouille, loyauté, faux amis, survival, grind",ins:"Trap marocain + darbouka"},
+  romantique:{l:'Love',ex:["nb9a fidèle m3ak ghi nti, wakha tbdlti mab9itich ki knti","kayn chi 7aja fiya mazal katb9a liha, even when it hurts, still yours","3iniha ghab fiha lbhar, ana ghri9t — no lifeguard, no way back"],ctx:"amour profond, fidélité, manque, distance, attachement malgré tout",ins:"R&B marocain + violin"},
+  triste:{l:'Sad',ex:["mab9itch 9ad nchof f3iniha, tbdl kolchi — that feeling hits different at 3am","ki chi mossa 7afi — silent pain, nobody sees it but it's real","lmadi kaycot b la douleur, memories I can't delete"],ctx:"perte, douleur silencieuse, distance émotionnelle, nuits seul",ins:"Piano mélancolique + lo-fi"},
+  rage:{l:'Rage',ex:["hado ma3arfinch m3amn baghiin ytbifaw — they know","fake smiles everywhere, walakin l7sab kayji, on sight no warning","sbrt bzaf — patience ran out, now watch the shift"],ctx:"trahison, faux amis, vengeance froide, mépris",ins:"Drill UK + percussions lourdes"},
+  nostalgique:{l:'Nostalgie',ex:["ki ktfkr lmadi, ki chi mossa 7afi — those days don't come back","zman msha, ghi lkhyal kb9a — old memories still hit different","lbled changed, the people changed — ana whdni bqi same"],ctx:"passé, enfance, temps qui passe, personnes perdues",ins:"Chaabi moderne + sample vintage"},
+  fierte:{l:'Fierté',ex:["makhassni walo, li bghitto wsltlo, ta wahad mab7alo — self made no debate","bdit mn zro, no plug no help, walakin rani hna — real ones know","they doubted, ana zdt — now the view from the top hits different"],ctx:"réussite solitaire, self-made, persévérance, fierté sans bruit",ins:"Boom bap + guembri marocain"},
+  spirituel:{l:'Roh',ex:["rabbi 3aref b7ali, even when I forget myself — He never does","kol 7aja kayn lha wa9tha, patience is a weapon — trust the timing","had dnya ghi mhatta, ana machi lost — just passing through"],ctx:"foi, destin, patience, sens de la vie, rapport à Dieu",ins:"Ambient + kamanja marocaine"}
+};
+
+// Beat viz
+const bviz=document.getElementById('bviz');
+for(let i=0;i<STEPS;i++){const b=document.createElement('div');b.className='bar'+(i%4===0&&i!==0?' mid':'');b.id='b'+i;bviz.appendChild(b);}
+
+// Moods
+document.querySelectorAll('.mb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.mb').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    cMood=btn.dataset.mood; cMoodL=MD[cMood].l;
+    document.body.className=btn.dataset.cls;
+    document.getElementById('itag').textContent='🎵 Instru : '+MD[cMood].ins;
+  });
+});
+
+// Perspective
+document.querySelectorAll('.pb').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('.pb').forEach(x=>x.classList.remove('on'));b.classList.add('on');sPersp=b.dataset.val;});
+});
+
+// Rime
+document.querySelectorAll('.rb').forEach(b=>{
+  b.addEventListener('click',()=>{document.querySelectorAll('.rb').forEach(x=>x.classList.remove('on'));b.classList.add('on');sRime=b.dataset.val;});
+});
+
+// Style pills
+document.querySelectorAll('#spills .pill').forEach(p=>{
+  p.addEventListener('click',()=>{document.querySelectorAll('#spills .pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');sStyle=p.dataset.val;});
+});
+
+function chQ(d){qty=Math.max(1,Math.min(5,qty+d));document.getElementById('qd').textContent=qty;}
+
+function onBI(v){const val=Math.min(220,Math.max(40,parseInt(v)||90));cBPM=val;document.getElementById('bpm-s').value=val;upP(val);if(mPlay){clearInterval(mInt);stM();}}
+function syncB(v){cBPM=parseInt(v);document.getElementById('bpm-i').value=cBPM;upP(cBPM);if(mPlay){clearInterval(mInt);stM();}}
+function setB(v){cBPM=v;document.getElementById('bpm-i').value=v;document.getElementById('bpm-s').value=v;upP(v);if(mPlay){clearInterval(mInt);stM();}}
+function upP(v){document.querySelectorAll('.bp').forEach(b=>b.classList.toggle('on',parseInt(b.textContent)===v));}
+
+function gAC(){if(!aCtx)aCtx=new(window.AudioContext||window.webkitAudioContext)();return aCtx;}
+function clk(ac){try{const c=gAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ac?1000:600;g.gain.setValueAtTime(ac?0.25:0.12,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.04);o.start();o.stop(c.currentTime+0.05);}catch(e){}}
+function stM(){bStep=0;const ms=(60/cBPM/4)*1000;mInt=setInterval(()=>{document.querySelectorAll('.bar').forEach((b,i)=>{b.classList.remove('on');b.className='bar'+(i%4===0&&i!==0?' mid':'');});const c=document.getElementById('b'+bStep);if(c)c.classList.add('on');if(bStep%4===0){clk(bStep===0);const i=document.getElementById('bpm-i');i.classList.add('beat');setTimeout(()=>i.classList.remove('beat'),70);}bStep=(bStep+1)%STEPS;},ms);}
+function toggleM(){const b=document.getElementById('metro');if(mPlay){clearInterval(mInt);mPlay=false;b.textContent='▶ START';b.classList.remove('on');document.querySelectorAll('.bar').forEach(b=>b.classList.remove('on'));}else{mPlay=true;b.textContent='⏹ STOP';b.classList.add('on');stM();}}
+
+async function gen(){
+  const theme=document.getElementById('theme').value.trim();
+  if(!theme){const ta=document.getElementById('theme');ta.focus();ta.style.borderColor='#e86060';setTimeout(()=>ta.style.borderColor='',1500);return;}
+  const btn=document.getElementById('btn-g');
+  btn.disabled=true;btn.textContent='LOADING...';
+  document.getElementById('out').innerHTML='<div class="out-sec"><div class="ld"><div class="dots"><span></span><span></span><span></span></div>GENERATING...</div></div>';
+  const m=MD[cMood];
+  const aF=document.getElementById('arc-from').value;
+  const aT=document.getElementById('arc-to').value;
+  const arcT=aF&&aT?`Arc émotionnel: de "${aF}" vers "${aT}"`:'';
+  const bC=cBPM<80?'slow posé syllabes longues':cBPM<95?'mid-tempo flow naturel':cBPM<125?'trap flow syncopé':cBPM<148?'drill flow rapide':'très rapide flow dense';
+  const pT=sPersp==='féminin'?'Perspective FÉMININE — accords féminins, point de vue femme authentique marocaine':sPersp==='masculin'?'Perspective masculine — accords masculins':'Perspective neutre sans genre';
+
+  const prompt=`Tu es ghostwriter rap marocain expert. Mix darija simple + anglais street uniquement. JAMAIS arabe classique. JAMAIS mots darija inventés.
+
+DARIJA OK: walakin,machi,kayn,bghit,3araft,ghi,dyal,had,kolchi,f lbled,ya khou,zid,b7al,safi,mzyan,7sab,9lb,3in,lil,nhar,khouya,lkhir,9al,ja,mcha,b9a,rja3,3rf,shaf,sma3,bzaf,zwina,kbir,bzzaf,daba,hna
+ANGLAIS OK: real,fake,on sight,no cap,hits different,trust,vibe,grind,move,lowkey,still,they know,watch,shift,level,game,cold,hard,deep
+Si tu hésites sur darija → anglais.
+
+${pT}
+MOOD: ${m.l} — ${m.ctx}
+${arcT}
+RIMES: ${sRime}
+INSTRU: ${m.ins}
+
+EXEMPLES QUALITÉ:
+${m.ex.map((e,i)=>`${i+1}. "${e}"`).join('\n')}
+
+MISSION: ${qty} punchlines sur "${theme}"
+Style: ${sStyle} | BPM: ${cBPM} (${bC})
+
+RÈGLES:
+- 1-2 lignes max, étincelle pas texte complet
+- Image forte, double sens, chute inattendue
+- Message clair ancré dans vécu marocain réel
+- Respecte schéma rimes: ${sRime}
+- Compte syllabes pour BPM ${cBPM}
+- PAS de clichés génériques
+- FORMAT uniquement:
+1. [punchline]
+2. [punchline]`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const text=data.content?.map(c=>c.text||'').join('')||'';
+    const lines=text.split('\n').filter(l=>l.trim().match(/^\d+\./));
+    if(!lines.length)throw new Error();
+    const cards=lines.map((line,i)=>{
+      const content=line.replace(/^\d+\.\s*/,'').trim();
+      const syls=cSyl(content);
+      const esc=JSON.stringify(content);
+      const thEsc=JSON.stringify(theme);
+      return `<div class="card" id="cd-${i}"><div class="cm"><span class="cn">PUNCH #${i+1}</span><span class="cs">~${syls} syl</span><span class="ct2">${cMoodL} • ${cBPM}bpm • ${sPersp}</span></div><div class="ctx" id="ct-${i}">${content}</div><div class="ca"><button class="ab" onclick="cpC(this,${esc})">COPY</button><button class="ab" onclick="svC(this,${esc})">🔖 KEEP</button><button class="ab" onclick="rgC(${i},${thEsc})">↺ REGEN</button></div></div>`;
+    }).join('');
+    document.getElementById('out').innerHTML=`<div class="out-sec"><div class="oh"><div class="ol">PUNCHES</div><div class="obdg">${cBPM}BPM • ${cMoodL} • ${sPersp}</div><div class="oln"></div></div><div class="cards">${cards}</div></div>`;
+  }catch(e){document.getElementById('out').innerHTML='<div class="out-sec"><div class="err">⚠ Error. Check connection and retry.</div></div>';}
+  btn.disabled=false;btn.textContent='⚡ GENERATE THE SPARK';
+}
+
+async function rgC(idx,theme){
+  const el=document.getElementById('ct-'+idx);
+  if(!el)return;
+  el.style.opacity='0.3';
+  const m=MD[cMood];
+  const bC=cBPM<95?'mid-tempo':cBPM<125?'trap':'drill';
+  const pT=sPersp==='féminin'?'Perspective féminine accords féminins':sPersp==='masculin'?'Perspective masculine':'Perspective neutre';
+  const prompt=`Ghostwriter rap marocain. Mix darija simple + anglais street uniquement.\n${pT}\nMOOD: ${m.l} — ${m.ctx}\nUNE punchline sur "${theme}" — style ${sStyle}, BPM ${cBPM} (${bC}).\nDifférente et meilleure. 1-2 lignes. Image forte.\nRéponds UNIQUEMENT avec la punchline.`;
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:200,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const t=data.content?.map(c=>c.text||'').join('').trim()||'';
+    if(t)el.textContent=t;
+  }catch(e){}
+  el.style.opacity='1';
+}
+
+function cSyl(t){return t.toLowerCase().replace(/[^a-zàâéèêëîïôùûü\u0600-\u06FF\s]/g,'').split(/\s+/).filter(Boolean).reduce((n,w)=>{if(/[\u0600-\u06FF]/.test(w))return n+Math.max(1,Math.ceil(w.length/2.5));return n+Math.max(1,(w.match(/[aeiouyàâéèêëîïôùûü]+/g)||[]).length);},0);}
+
+function cpC(btn,text){navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ COPIED';btn.classList.add('cp');setTimeout(()=>{btn.textContent='COPY';btn.classList.remove('cp');},2000);});}
+
+function svC(btn,text){if(sv.includes(text))return;sv.push(text);localStorage.setItem('lk5',JSON.stringify(sv));btn.textContent='✓ KEPT';btn.classList.add('sv');rnSv();}
+
+function rnSv(){const sec=document.getElementById('sv-sec'),con=document.getElementById('svc');if(!sv.length){sec.classList.remove('on');return;}sec.classList.add('on');con.innerHTML=sv.map((p,i)=>`<div class="scard">${p}<button class="db" onclick="dlSv(${i})">✕</button></div>`).join('');}
+
+function dlSv(i){sv.splice(i,1);localStorage.setItem('lk5',JSON.stringify(sv));rnSv();document.getElementById('combo').classList.remove('on');}
+function clrSv(){sv=[];localStorage.setItem('lk5',JSON.stringify(sv));rnSv();document.getElementById('combo').classList.remove('on');}
+function combine(){if(!sv.length)return;const c=document.getElementById('combo');c.textContent=sv.join('\n\n');c.classList.add('on');c.scrollIntoView({behavior:'smooth',block:'start'});}
+
+rnSv();
+</script>
+</body>
+</html>
